@@ -7876,6 +7876,8 @@ app.delete('/api/upload/:filename', verifyToken, requireRole('admin'), async (re
 
 const publicDir = path.join(__dirname, 'public');
 const publicExists = fsSync.existsSync(publicDir);
+const portalDir = path.join(__dirname, 'DevAuth');
+const portalExists = fsSync.existsSync(portalDir);
 
 if (publicExists) {
     app.use(express.static(publicDir, {
